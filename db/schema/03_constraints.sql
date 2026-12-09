@@ -11,7 +11,7 @@ create index order_client_address_idx on "order"(client_id, address_id);
 create index order_address_idx on "order"(address_id);
 create index order_restaurant_idx on "order"(restaurant_id);
 -- Поиск заказов курьера за расчетный период.
-create index order_courier_month_idx on "order"(courier_id, order_timestamp);
+create index order_courier_month_idx on "order"(delivery_timestamp, courier_id) where status = 'доставлен';
 -- Поиск позиций блюда и попыток оплаты заказа.
 create index order_structure_product_idx on order_structure(product_id);
 create index payment_order_idx on payment(order_id);

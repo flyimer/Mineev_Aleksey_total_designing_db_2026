@@ -3,7 +3,7 @@ set search_path to mineev_food, pg_catalog;
 create view how_much_money as
 -- Агрегируем стоимость доставленных заказов по месяцам.
 with recursive monthly_orders as (
-    select date_trunc('month', order_timestamp)::date as month_start,
+    select date_trunc('month', delivery_timestamp)::date as month_start,
            sum(order_amount) as no_commission, sum(total_amount) as with_commission
     from "order" where status = 'доставлен' group by 1
 -- Определяем границы периода отчета.

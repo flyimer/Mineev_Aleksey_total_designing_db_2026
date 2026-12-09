@@ -15,6 +15,12 @@ begin;
 \ir schema/08_erase_test_data.sql
 \ir schema/09_get_statistic.sql
 \ir schema/10_how_much_money.sql
--- Настраиваем права после создания всех объектов.
+-- При сборке архива передать -v with_inspector=off.
+\if :{?with_inspector}
+\else
+\set with_inspector on
+\endif
+\if :with_inspector
 \ir schema/grants.sql
+\endif
 commit;
